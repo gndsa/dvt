@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<!-- saved from url=(0014)about:internet -->
+<html lang="tr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benimle dışarı çıkar mısın?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 75% 15%,#f9c9d6,transparent 58%),radial-gradient(ellipse at 10% 100%,#eac6e8,transparent 60%),#fff0f2;color:#49182b;font-family:system-ui,sans-serif}
+main{width:min(100%,560px);text-align:center;padding:clamp(28px,6vw,62px);background:#fffaf8;border:1px solid white;border-radius:32px;box-shadow:0 24px 80px #812f4d24}
+.heart{display:grid;place-items:center;width:76px;height:76px;margin:auto;border-radius:50%;background:#ffe5ec;color:#ad2452;font-size:43px;line-height:1}
+h1{font:500 clamp(2.4rem,8vw,4.2rem)/1.02 Georgia,serif;letter-spacing:-.045em;margin:24px 0 30px}
+.actions{display:flex;justify-content:center;gap:12px}
+button{width:112px;min-height:50px;border-radius:30px;font:700 1rem system-ui;cursor:pointer}
+#yes{background:#a91f4b;border:1px solid #a91f4b;color:white;box-shadow:0 5px 16px #a91f4b36}
+#no{background:#fff8fa;color:#80233f;border:1px solid #e8b3c4;touch-action:manipulation;z-index:2}
+button:focus-visible{outline:3px solid #591739;outline-offset:4px}
+#reply{font-size:1.15rem;margin:0;color:#80233f}
+.spark{position:fixed;top:-20px;pointer-events:none;color:#b22754;animation:fall 1.7s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--drift),105vh) rotate(430deg);opacity:.2}}
+</style>
+</head><body><main>
+<div class="heart" aria-hidden="true">♥</div>
+<h1>Benimle dışarı çıkar mısın?</h1>
+<div class="actions">
+<button type="button" id="yes">Evet</button>
+<button type="button" id="no">Hayır</button>
+</div>
+<p id="reply" role="status" hidden=""></p>
+</main>
+<script>
+const yes = document.querySelector('#yes');
+const no = document.querySelector('#no');
+const reply = document.querySelector('#reply');
+
+function escapeButton(event) {
+  if (event.cancelable) event.preventDefault();
+  const current = no.getBoundingClientRect();
+  const yesRect = yes.getBoundingClientRect();
+  const maxX = Math.max(8, document.documentElement.clientWidth - current.width - 8);
+  const maxY = Math.max(8, document.documentElement.clientHeight - current.height - 8);
+  const candidates = [[8,8],[maxX,8],[8,maxY],[maxX,maxY]]
+    .filter(([x,y]) => x + current.width < yesRect.left || x > yesRect.right
+      || y + current.height < yesRect.top || y > yesRect.bottom);
+  const positions = candidates.length ? candidates : [[8,8],[maxX,maxY]];
+  positions.sort(([ax,ay],[bx,by]) =>
+    Math.hypot(bx-current.left,by-current.top) - Math.hypot(ax-current.left,ay-current.top));
+  const [left, top] = positions[0];
+  if (!no.style.position) {
+    const spacer = document.createElement('span');
+    spacer.style.width = current.width + 'px';
+    no.before(spacer);
+  }
+  Object.assign(no.style, {position:'fixed', left:left+'px', top:top+'px'});
+}
+no.addEventListener('pointerenter', event => {
+  if (event.pointerType === 'mouse') escapeButton(event);
+});
+no.addEventListener('pointerdown', escapeButton);
+no.addEventListener('click', escapeButton);
+window.addEventListener('resize', () => {
+  if (no.style.position) escapeButton(new Event('resize'));
+});
+yes.addEventListener('click', () => {
+  document.querySelector('h1').textContent = 'Yaşasın!';
+  document.querySelector('.actions').hidden = true;
+  document.querySelector('.actions').style.display = 'none';
+  reply.hidden = false;
+  reply.textContent = 'O zaman bir gün belirleyelim! 💕';
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (let i = 0; i < 24; i++) {
+    const heart = document.createElement('span');
+    heart.className = 'spark';
+    heart.textContent = '♥';
+    heart.setAttribute('aria-hidden', 'true');
+    heart.style.left = Math.random() * 100 + '%';
+    heart.style.animationDelay = Math.random() * .45 + 's';
+    heart.style.setProperty('--drift', (Math.random() * 100 - 50) + 'px');
+    heart.addEventListener('animationend', () => heart.remove());
+    document.body.append(heart);
+  }
+});
+</script>
+
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a656185e990c993b',t:'MTc5NjUwNTYzMA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a656185e990c993b',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><iframe height="1" width="1" style="position: absolute; top: 0px; left: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; visibility: hidden;" src="./gndsx_davet_files/saved_resource.html"></iframe></body></html>

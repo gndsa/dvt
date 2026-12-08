@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<!-- saved from url=(0024)https://date.250844.xyz/ -->
+<html lang="tr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta name="theme-color" id="meta-theme-color" content="#06070B">
+  <link rel="icon" href="data:,">
+  <title>Soirée Privée</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="./index_files/css2" rel="stylesheet">
+  <link rel="stylesheet" href="./index_files/atelier.css">
+  <link rel="stylesheet" href="./index_files/themes.css">
+</head>
+<body class="platform-desktop" data-theme="celestial">
+
+  <!-- Ambient Atmospheric Backdrop & Denis Backdrops -->
+  <div class="ambient-stage">
+    <div id="anime-backdrop-main" class="anime-backdrop-layer"></div>
+    <div id="anime-backdrop-final" class="anime-backdrop-layer"></div>
+    <div class="anime-backdrop-overlay"></div>
+  </div>
+
+  <!-- Constellation Canvas -->
+  <canvas id="constellation-canvas" width="1528" height="696"></canvas>
+
+  <!-- Android Bottom-Sheet Backdrop -->
+  <div id="android-drawer-backdrop" class="android-drawer-backdrop" onclick="toggleAudioDrawer(false)"></div>
+
+  <!-- Integrated Audio Lounge -->
+  <div class="sound-floating-control">
+    <button type="button" id="audio-ambiance-btn" class="audio-ambiance-btn" onclick="toggleAudioDrawer()" aria-label="Soundtrack Lounge">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18V5l12-2v13"></path>
+        <circle cx="6" cy="18" r="3"></circle>
+        <circle cx="18" cy="16" r="3"></circle>
+      </svg>
+      <div class="sound-bars" id="sound-bars">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <span id="audio-btn-label">MUSIK</span>
+    </button>
+
+    <audio id="soundtrack-audio-player" preload="auto"></audio>
+
+    <div id="soundtrack-dock-card" class="sound-dock-card custom-scroll">
+      <div class="sound-dock-header">
+        <div class="sound-dock-brand">
+          <div class="sound-dock-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <circle cx="12" cy="12" r="2"></circle>
+            </svg>
+          </div>
+          <div>
+            <span class="sound-dock-title">Abend-Klangraum</span>
+            <span class="sound-dock-sub">20 Stücke · Integrierter Player</span>
+          </div>
+        </div>
+        <button type="button" onclick="toggleAudioDrawer(false)" class="sound-dock-close" aria-label="Close">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="sound-track-bar">
+        <div class="sound-track-meta">
+          <span id="current-track-title" class="sound-track-name">Mayonaka no Door / Stay With Me</span>
+          <span id="current-track-artist" class="sound-track-artist">Miki Matsubara</span>
+        </div>
+        <div class="sound-ctrl-btns">
+          <button type="button" class="btn-sound-ctrl" onclick="prevPlaylistTrack()" aria-label="Previous track">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" x2="5" y1="19" y2="5"></line>
+            </svg>
+          </button>
+          <button type="button" id="btn-play-pause" class="btn-sound-ctrl play-pause-btn" onclick="togglePlaylistPlay()" aria-label="Play or pause"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg></button>
+          <button type="button" class="btn-sound-ctrl" onclick="nextPlaylistTrack()" aria-label="Next track">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" x2="19" y1="5" y2="19"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="sound-vol-row">
+        <button type="button" class="btn-vol-icon" onclick="togglePlaylistMute()" aria-label="Mute toggle">
+          <span id="sound-vol-icon-wrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg></span>
+        </button>
+        <input type="range" id="sound-vol-slider" min="0" max="1" step="0.01" value="0.30" oninput="setPlaylistVolume(this.value)" class="vol-slider-input" aria-label="Volume">
+        <span id="sound-vol-badge" class="vol-badge">30%</span>
+      </div>
+
+      <div class="internal-playlist-header">
+        <span class="internal-playlist-title">Titelliste · 20 Stücke</span>
+        <span class="internal-playlist-badge">HD Audio</span>
+      </div>
+      <div id="internal-playlist-container" class="internal-playlist-container custom-scroll"><div class="sound-track-row active">
+        <div class="track-idx-wrap">
+          <span class="track-num">01</span>
+        </div>
+        <div class="track-meta-wrap">
+          <div class="track-title-text">Mayonaka no Door / Stay With Me</div>
+          <div class="track-artist-text">Miki Matsubara</div>
+        </div>
+        <button type="button" class="btn-track-play" aria-label="Play or pause">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+        </button>
+      </div><div class="sound-track-row">
+        <div class="track-idx-wrap">
+          <span class="track-num">02</span>
+        </div>
+        <div class="track-meta-wrap">
+          <div class="track-title-text">I Really Want to Stay at Your House</div>
+          <div class="track-artist-text">Rosa Walton</div>
+        </div>
+        <button type="button" class="btn-track-play" aria-label="Play or pause">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+        </button>
+      </div><div class="sound-track-row">
+        <div class="track-idx-wrap">
+          <span class="track-num">03</span>
+        </div>
+        <div class="track-meta-wrap">
+          <div class="track-title-text">Fly-day Chinatown</div>
+          <div class="track-artist-text">Yasuha</div>
+        </div>
+        <button type="button" class="btn-track-play" aria-label="Play or pause">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+        </button>
+      </div><div class="sound-track-row">
+        <div class="track-idx-wrap">
+          <span class="track-num">04</span>
+        </div>
+        <div class="track-meta-wrap">
+          <div class="track-title-text">再会 (Saikai)</div>
+          <div class="track-artist-text">Vaundy</div>
+        </div>
+        <button type="button" class="btn-track-play" aria-label="Play or pause">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+        </button>
+      </div><div class="sound-track-row">
+        <div class="track-idx-wrap">
+          <span class="track-num">05</span>
+        </div>
+        <div class="track-meta-wrap">
+          <div class="track-title-text">Duvet</div>
+          <div class="track-artist-text">bôa</div>
+        </div>
+        <button type="button" class="btn-track-play" aria-label="Play or pause">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+        </button>
+      </div><div class="sound-track-row">
+        <div class="track-idx-wrap">
+          <span class="track-num">06</span>
+        </div>
+        <div class="track-meta-wrap">
+          <div class="track-title-text">The Real Folk Blues</div>
+          <div class="track-artist-text">Mai Yamane</div>
+        </div>
+        <button type="button" class="btn-track-play" aria-label="Play or pause">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+        </button>
+      </div><div class="sound-track-row">
+        <div class="track-idx-wrap">
+          <span class="track-num">07</span>
+        </div>
+        <div class="track-meta-wrap">
+          <div class="track-title-text">Everlasting Summer</div>
+          <div class="track-artist-text">Sergey Eybog</div>
+        </div>
+        <button type="button" class="btn-track-play" aria-label="Play or pause">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+        </button>
+      </div><div class="sound-track-row">
+        <div class="track-idx-wrap">
+          <span class="track-num">08</span>
+        </div>
+        <div class="track-meta-wrap">
+          <div class="track-title-text">瞬発的に恋しよう</div>
+          <div class="track-artist-text">Yasuyuki Okamura</div>
+        </div>
+        <button type="button" class="btn-track-play" aria-label="Play or pause">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+        </button>
+      </div><div class="sound-track-row">
+        <div class="track-idx-wrap">
+          <span class="track-num">09</span>
+        </div>
+        <div class="track-meta-wrap">
+          <div class="track-title-text">Inside (RWBY)</div>
+          <div class="track-artist-text">Casey Lee Williams</div>
+        </div>
+        <button type="button" class="btn-track-play" aria-label="Play or pause">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+        </button>
+      </div><div class="sound-track-row">
+        <div class="track-idx-wrap">
+          <span class="track-num">10</span>
+        </div>
+        <div class="track-meta-wrap">
+          <div class="track-title-text">鏡面の波 (Kyoumen no Nami)</div>
+          <div class="track-artist-text">YURiKA</div>
+        </div>
+        <button type="button" class="btn-track-play" aria-label="Play or pause">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+        </button>
+      </div><div class="sound-track-row">
+        <div class="track-idx-wrap">
+          <span class="track-num">11</span>
+        </div>
+        <div class="track-meta-wrap">
+          <div class="track-title-text">花になって - Be a flower</div>
+          <div class="track-artist-text">Ryokuoushoku Shakai</div>
+        </div>
+        <button type="button" class="btn-track-play" aria-label="Play or pause">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+        </button>
+      </div><div class="sound-track-row">
+        <div class="track-idx-wrap">
+          <span class="track-num">12</span>
+        </div>
+        <div class="track-meta-wrap">
+          <div class="track-title-text">Re:Re:</div>
+          <div class="track-artist-text">ASIAN KUNG-FU GENERATION</div>
+        </div>
+        <button type="button" class="btn-track-play" aria-label="Play or pause">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+        </button>
+      </div><div class="sound-track-row">
+        <div class="track-idx-wrap">
+          <span class="track-num">13</span>
+        </div>
+        <div class="track-meta-wrap">
+          <div class="track-title-text">talking</div>
+          <div class="track-artist-text">KANA-BOON</div>
+        </div>
+        <button type="button" class="btn-track-play" aria-label="Play or pause">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+        </button>
+      </div><div class="sound-track-row">
+        <div class="track-idx-wrap">
+          <span class="track-num">14</span>
+        </div>
+        <div class="track-meta-wrap">
+          <div class="track-title-text">青春コンプレックス</div>
+          <div class="track-artist-text">kessoku band</div>
+        </div>
+        <button type="button" class="btn-track-play" aria-label="Play or pause">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+        </button>
+      </div><div class="sound-track-row">
+        <div class="track-idx-wrap">
+          <span class="track-num">15</span>
+        </div>
+        <div class="track-meta-wrap">
+          <div class="track-title-text">It's Going Down Now</div>
+          <div class="track-artist-text">Persona 3 Reload</div>
+        </div>
+        <button type="button" class="btn-track-play" aria-label="Play or pause">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+        </button>
+      </div><div class="sound-track-row">
+        <div class="track-idx-wrap">
+          <span class="track-num">16</span>
+        </div>
+        <div class="track-meta-wrap">
+          <div class="track-title-text">QUESTION</div>
+          <div class="track-artist-text">Assassination Classroom</div>
+        </div>
+        <button type="button" class="btn-track-play" aria-label="Play or pause">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+        </button>
+      </div><div class="sound-track-row">
+        <div class="track-idx-wrap">
+          <span class="track-num">17</span>
+        </div>
+        <div class="track-meta-wrap">
+          <div class="track-title-text">Kyouran Hey Kids!!</div>
+          <div class="track-artist-text">THE ORAL CIGARETTES</div>
+        </div>
+        <button type="button" class="btn-track-play" aria-label="Play or pause">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+        </button>
+      </div><div class="sound-track-row">
+        <div class="track-idx-wrap">
+          <span class="track-num">18</span>
+        </div>
+        <div class="track-meta-wrap">
+          <div class="track-title-text">Out of Control</div>
+          <div class="track-artist-text">Nothing's Carved In Stone</div>
+        </div>
+        <button type="button" class="btn-track-play" aria-label="Play or pause">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+        </button>
+      </div><div class="sound-track-row">
+        <div class="track-idx-wrap">
+          <span class="track-num">19</span>
+        </div>
+        <div class="track-meta-wrap">
+          <div class="track-title-text">Hero's Come Back!!</div>
+          <div class="track-artist-text">nobodyknows+</div>
+        </div>
+        <button type="button" class="btn-track-play" aria-label="Play or pause">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+        </button>
+      </div><div class="sound-track-row">
+        <div class="track-idx-wrap">
+          <span class="track-num">20</span>
+        </div>
+        <div class="track-meta-wrap">
+          <div class="track-title-text">SPECIALZ</div>
+          <div class="track-artist-text">King Gnu</div>
+        </div>
+        <button type="button" class="btn-track-play" aria-label="Play or pause">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+        </button>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- 0. PERSONALIZED ENVELOPE & LETTER -->
+  <section id="letter-experience" class="letter-experience">
+    <div id="envelope-closed" class="envelope-closed" onclick="handleBreakSeal()">
+      <div class="envelope-flap-crease"></div>
+
+      <div class="envelope-top-bar">
+        <div class="airmail-badge">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path>
+          </svg>
+          <span id="env-airmail-text">PERSÖNLICHE ZUSTELLUNG · PRIORITÄT</span>
+        </div>
+
+        <div class="postage-stamp">
+          <div class="stamp-inner">
+            <span class="stamp-val" id="env-stamp-origin">DORTMUND</span>
+            <div class="stamp-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle><path d="M12 7v10M7 12h10"></path>
+              </svg>
+            </div>
+            <span class="stamp-val" id="env-stamp-year">2026</span>
+          </div>
+          <svg class="postmark" viewBox="0 0 100 65" fill="none" stroke="currentColor" stroke-width="1.2" style="color: var(--gold);" aria-hidden="true">
+            <circle cx="32" cy="32" r="28" stroke-dasharray="4 2"></circle>
+            <circle cx="32" cy="32" r="23"></circle>
+            <text x="32" y="27" font-size="7" text-anchor="middle" fill="currentColor" font-family="monospace">PRIVÉ</text>
+            <text x="32" y="38" font-size="6.5" text-anchor="middle" fill="currentColor" font-family="monospace">2026</text>
+            <path d="M60 22 C 72 16, 78 28, 98 22" stroke-linecap="round"></path>
+            <path d="M60 32 C 72 26, 78 38, 98 32" stroke-linecap="round"></path>
+            <path d="M60 42 C 72 36, 78 48, 98 42" stroke-linecap="round"></path>
+          </svg>
+        </div>
+      </div>
+
+      <div class="envelope-center">
+        <span class="envelope-to-label" id="env-to-label">AN</span>
+        <div class="envelope-name" id="envelope-recipient-name"></div>
+      </div>
+
+      <div class="wax-seal-wrapper">
+        <button id="wax-seal-btn" class="wax-seal-btn" type="button" aria-label="Mührü Aç">
+          <div class="wax-seal-inner-ring">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F2E2A4" stroke="#470B08" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+            </svg>
+          </div>
+        </button>
+        <span class="seal-hint" id="env-seal-hint">Tippen, um das Siegel zu lösen</span>
+      </div>
+    </div>
+
+    <article id="letter-paper" class="letter-paper">
+      <div class="letter-fold-line letter-fold-1"></div>
+      <div class="letter-fold-line letter-fold-2"></div>
+
+      <div class="letter-header-row">
+        <span id="letter-badge-text" class="letter-badge-label">PERSÖNLICHER EINLADUNGSBRIEF</span>
+        <span id="letter-date-text" class="letter-stamp-date"></span>
+      </div>
+
+      <h1 id="letter-greeting" class="letter-salutation">Sevgili Misafir,</h1>
+      <p id="letter-intro-text" class="letter-body-p"></p>
+
+      <div id="letter-ps-box" class="letter-ps-box">
+        <p id="letter-ps-text" class="letter-ps-text"></p>
+      </div>
+
+      <div id="letter-signoff-text" class="letter-sign-off">Von ganzem Herzen</div>
+
+      <button id="btn-reveal-proposal" onclick="handleRevealProposal()" class="letter-cta-btn" type="button">
+        <span id="btn-reveal-proposal-text">Zur eigentlichen Frage</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+        </svg>
+      </button>
+    </article>
+  </section>
+
+  <!-- 1. MAIN PROPOSAL STAGE -->
+  <main id="proposal-card" class="lounge-card pop-in stage-proposal">
+    <span id="proposal-kicker" class="editorial-kicker">SOIRÉE PRIVÉE · 2026</span>
+
+    <div class="crest-showcase" id="crest-showcase">
+      <div class="crest-ring-outer" id="crest-ring-outer" style="transform: scale(1);"></div>
+      <div class="crest-ring-dashed"></div>
+      <div class="crest-emblem-center">
+        <img id="cat-meme-img" class="crest-custom-img" alt="Invitation emblem" style="display: none;">
+        <div id="crest-svg-container" style="display: flex;">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="32" cy="32" r="24" stroke-opacity="0.28"></circle>
+        <circle cx="32" cy="32" r="15" stroke-opacity="0.16" stroke-dasharray="2 3"></circle>
+        <path d="M32 14v36M14 32h36" stroke-opacity="0.35"></path>
+        <circle cx="32" cy="32" r="3.5" fill="currentColor" fill-opacity="0.2"></circle>
+      </svg>
+    </div>
+      </div>
+      <span class="crest-pill-tag" id="crest-stage-label">SOIRÉE PRIVÉE</span>
+    </div>
+
+    <h1 id="question-text" class="stage-heading">Gehst du mit mir aus?</h1>
+    <p id="txt-subtitle" class="stage-subtitle">Lass uns gemeinsam einen unvergesslichen Abend verbringen.</p>
+
+    <div id="btn-container" class="btn-container-row">
+      <button id="yes-btn" onclick="handleYesClicked()" class="btn-gold">
+        <span id="yes-btn-text">Ja, sehr gerne</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </button>
+      <button id="no-btn" class="btn-ghost">
+        <span id="no-btn-text">Nein</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- 2. VICTORY STAGE -->
+  <section id="victory-card" class="lounge-card custom-scroll stage-victory">
+    <span id="txt-victory-kicker" class="editorial-kicker">SOIRÉE PRIVÉE · 2026</span>
+
+    <div class="crest-showcase">
+      <div class="crest-ring-outer"></div>
+      <div class="crest-ring-dashed"></div>
+      <div class="crest-emblem-center">
+        <img id="victory-cat-img" class="crest-custom-img" alt="Celebration">
+        <div id="victory-svg-container">
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 22h8"></path><path d="M12 15v7"></path>
+            <path d="M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5Z"></path>
+            <path d="M7 9h10"></path>
+          </svg>
+        </div>
+      </div>
+      <span class="crest-pill-tag" id="victory-status-pill">ONAYLANDI</span>
+    </div>
+
+    <h2 id="victory-title" class="stage-heading">Wunderbare Entscheidung.</h2>
+    <p id="victory-subtitle" class="stage-subtitle-sans">Lass uns nun die Details für unseren gemeinsamen Abend nach deinem Geschmack festlegen.</p>
+
+    <button id="btn-open-planner" onclick="openPlanner()" class="btn-gold" style="width: 100%;">
+      <span id="btn-open-planner-text">Abend planen</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+      </svg>
+    </button>
+  </section>
+
+  <!-- 3. DATE PLANNER STAGE -->
+  <section id="planner-card" class="lounge-card custom-scroll stage-planner">
+    <header class="planner-header">
+      <div class="planner-header-left">
+        <div class="planner-icon-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path>
+          </svg>
+        </div>
+        <div>
+          <h2 id="planner-header-title" class="planner-title">Abendplanung</h2>
+          <p id="planner-header-sub" class="planner-sub">Zeit, Stadt und Atmosphäre wählen</p>
+        </div>
+      </div>
+      <div class="planner-header-right">
+        <span id="txt-step-badge" class="step-badge">SCHRITT 02 / 02</span>
+        <div id="planner-weather-pill" class="weather-inline-pill"></div>
+      </div>
+    </header>
+
+    <form id="date-form" onsubmit="handleDateSubmit(event)" class="planner-form-grid">
+      <div class="form-grp form-grp-datetime">
+        <div>
+          <label id="lbl-date" class="field-label" for="input-date">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path>
+            </svg>
+            <span id="txt-lbl-date">Datum</span>
+          </label>
+          <input type="date" id="input-date" required="" onchange="fetchCityCategoryExplore()" class="input-lounge" min="2026-12-08">
+        </div>
+        <div>
+          <label id="lbl-time" class="field-label" for="input-time">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span id="txt-lbl-time">Uhrzeit</span>
+          </label>
+          <input type="time" id="input-time" required="" value="20:00" class="input-lounge">
+        </div>
+      </div>
+
+      <div class="form-grp form-grp-city">
+        <div class="city-header-row">
+          <label class="field-label" for="input-city" style="margin-bottom: 0;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span id="txt-lbl-city">Stadt &amp; Region</span>
+          </label>
+          <div class="city-quick-tabs" id="city-quick-tabs">
+            <button type="button" onclick="setExplorerCity('Dortmund')" id="city-tab-dortmund" class="city-nav-tab active-city">Dortmund</button>
+            <button type="button" onclick="setExplorerCity('Düsseldorf')" id="city-tab-dusseldorf" class="city-nav-tab">Düsseldorf</button>
+            <button type="button" onclick="setExplorerCity('Köln')" id="city-tab-koeln" class="city-nav-tab">Köln</button>
+            <button type="button" onclick="setExplorerCity('Berlin')" id="city-tab-berlin" class="city-nav-tab">Berlin</button>
+            <button type="button" onclick="setExplorerCity('İstanbul')" id="city-tab-istanbul" class="city-nav-tab">İstanbul</button>
+          </div>
+        </div>
+        <div class="city-search-row">
+          <input type="text" id="input-city" value="Dortmund" placeholder="Stadt eingeben (z.B. Dortmund, Düsseldorf, Köln, Berlin...)" onchange="fetchCityCategoryExplore()" class="input-lounge">
+          <button type="button" id="btn-explore-city" onclick="fetchCityCategoryExplore()" class="btn-explore-city">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <span id="btn-explore-city-text">Entdecken</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="form-grp form-grp-activity">
+        <label id="lbl-activity" class="field-label">
+          <span id="txt-lbl-activity">Atmosphäre &amp; Konzept</span>
+        </label>
+        <div id="activity-options" class="activity-grid"><button type="button" class="activity-card selected">
+        <div class="icon-wrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 22h8"></path><path d="M12 15v7"></path><path d="M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5Z"></path><path d="M7 9h10"></path></svg></div>
+        <div class="label">Abendessen</div>
+      </button><button type="button" class="activity-card">
+        <div class="icon-wrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v2"></path><path d="M14 2v2"></path><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"></path><path d="M6 2v2"></path></svg></div>
+        <div class="label">Café &amp; Gebäck</div>
+      </button><button type="button" class="activity-card">
+        <div class="icon-wrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M7 3v18"></path><path d="M3 7.5h4"></path><path d="M3 12h18"></path><path d="M3 16.5h4"></path><path d="M17 3v18"></path><path d="M17 7.5h4"></path><path d="M17 16.5h4"></path></svg></div>
+        <div class="label">Kino &amp; Kultur</div>
+      </button><button type="button" class="activity-card">
+        <div class="icon-wrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"></path><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"></path><path d="M16 17h4"></path><path d="M4 13h4"></path></svg></div>
+        <div class="label">Abendspaziergang</div>
+      </button></div>
+      </div>
+
+      <!-- Universal Explorer Panel -->
+      <div id="dortmund-cinema-box" class="form-grp form-grp-explorer explorer-panel">
+        <div class="explorer-panel-header">
+          <div class="explorer-title-row">
+            <span id="explorer-panel-icon" class="explorer-icon-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 22h8"></path><path d="M12 15v7"></path><path d="M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5Z"></path><path d="M7 9h10"></path></svg></span>
+            <div>
+              <span id="txt-cinema-panel-title" class="explorer-panel-title">Dortmund · Gastronomie &amp; Fine Dining</span>
+              <span id="txt-cinema-panel-sub" class="explorer-panel-sub">Tippen Sie auf ein Gericht oder eine Uhrzeit zur Auswahl</span>
+            </div>
+          </div>
+          <span id="cinema-date-badge" class="explorer-city-pill">DORTMUND</span>
+        </div>
+
+        <!-- Cinema Repertoire -->
+        <div id="repertoire-cinema-container" class="repertoire-stage" style="display: none;">
+          <div class="cinema-search-bar-wrap">
+            <span class="cinema-search-icon-decor">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
+              </svg>
+            </span>
+            <input type="text" id="cinema-search-input" placeholder="Aktuelles Kinoprogramm durchsuchen (Dune, Drama, OV...)" oninput="handleCinemaSearch(this.value)" class="cinema-search-input">
+            <span id="cinema-movie-count-badge" class="cinema-count-badge">Gesamtprogramm</span>
+          </div>
+
+          <div id="repertoire-billboard" class="repertoire-billboard">
+            <div id="repertoire-billboard-bg" class="repertoire-billboard-backdrop"></div>
+            <div class="repertoire-billboard-scrim"></div>
+            <div class="repertoire-billboard-content">
+              <div class="repertoire-kicker" id="txt-repertoire-brand-kicker">AKTUELLES PROGRAMM · REPERTOIRE</div>
+              <div id="repertoire-hero-title" class="repertoire-billboard-title">Vizyonda Öne Çıkan</div>
+              <div class="repertoire-meta-row">
+                <span id="repertoire-hero-shows" class="repertoire-pill pill-meta"></span>
+                <span id="repertoire-hero-fsk" class="repertoire-pill">FSK 12</span>
+                <span id="repertoire-hero-format" class="repertoire-pill">DOLBY ATMOS</span>
+                <span id="repertoire-hero-lang" class="repertoire-pill pill-lang-en">EN · OV / OmU</span>
+              </div>
+              <div id="repertoire-hero-desc" class="repertoire-billboard-sub"></div>
+              <div class="repertoire-billboard-actions">
+                <button type="button" class="btn-repertoire-primary" onclick="scrollAndFocusShowtimes()">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="6 3 20 12 6 21 6 3"></polygon>
+                  </svg>
+                  <span id="txt-repertoire-btn-play">Uhrzeit wählen</span>
+                </button>
+                <button type="button" class="btn-repertoire-secondary" onclick="addHeroLoungeMenu()">
+                  <span id="txt-repertoire-btn-snack">Lounge-Auswahl hinzufügen</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="cinema-filter-box" class="cinema-filter-container" style="display: none;">
+            <div class="cinema-filter-row custom-scroll">
+              <span class="cinema-filter-label" id="lbl-cf-lang">SPRACHE</span>
+              <button type="button" class="cinema-filter-pill active" data-cf-type="lang" data-cf-val="all" onclick="setCinemaFilter('lang', 'all')">Alle</button>
+              <button type="button" class="cinema-filter-pill" data-cf-type="lang" data-cf-val="en" onclick="setCinemaFilter('lang', 'en')">English (OV / OmU)</button>
+              <button type="button" class="cinema-filter-pill" data-cf-type="lang" data-cf-val="de" onclick="setCinemaFilter('lang', 'de')">Deutsch</button>
+            </div>
+            <div class="cinema-filter-row custom-scroll">
+              <span class="cinema-filter-label" id="lbl-cf-genre">GENRE</span>
+              <button type="button" class="cinema-filter-pill active" data-cf-type="genre" data-cf-val="all" onclick="setCinemaFilter('genre', 'all')">Alle</button>
+              <button type="button" class="cinema-filter-pill" data-cf-type="genre" data-cf-val="action" onclick="setCinemaFilter('genre', 'action')">Action</button>
+              <button type="button" class="cinema-filter-pill" data-cf-type="genre" data-cf-val="comedy" onclick="setCinemaFilter('genre', 'comedy')">Komödie</button>
+              <button type="button" class="cinema-filter-pill" data-cf-type="genre" data-cf-val="drama" onclick="setCinemaFilter('genre', 'drama')">Drama</button>
+              <button type="button" class="cinema-filter-pill" data-cf-type="genre" data-cf-val="horror" onclick="setCinemaFilter('genre', 'horror')">Thriller</button>
+              <button type="button" class="cinema-filter-pill" data-cf-type="genre" data-cf-val="animation" onclick="setCinemaFilter('genre', 'animation')">Animation</button>
+              <button type="button" class="cinema-filter-pill" data-cf-type="genre" data-cf-val="arthouse" onclick="setCinemaFilter('genre', 'arthouse')">Arthouse</button>
+            </div>
+          </div>
+
+          <div class="repertoire-carousel-wrap">
+            <div class="repertoire-carousel-header">
+              <span id="txt-repertoire-row-title" class="repertoire-carousel-title">KINOPROGRAMM &amp; VORSTELLUNGEN</span>
+              <div class="repertoire-carousel-controls">
+                <button type="button" class="btn-carousel-nav" onclick="scrollCinemaRow(-320)" aria-label="Scroll left">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+                </button>
+                <button type="button" class="btn-carousel-nav" onclick="scrollCinemaRow(320)" aria-label="Scroll right">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+                </button>
+              </div>
+            </div>
+            <div class="repertoire-carousel-stage">
+              <button type="button" class="carousel-float-arrow arrow-left" onclick="scrollCinemaRow(-320)" aria-label="Scroll left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+              </button>
+              <div id="repertoire-movie-row" class="repertoire-row custom-scroll" data-hover-scroll-init="true"></div>
+              <button type="button" class="carousel-float-arrow arrow-right" onclick="scrollCinemaRow(320)" aria-label="Scroll right">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="repertoire-showtime-drawer" class="repertoire-showtime-drawer"></div>
+        </div>
+
+        <!-- Venue Cards List (Dinner, Coffee, Walk) -->
+        <div id="dortmund-movies-list" class="venue-list-scroll custom-scroll" style="display: flex;"></div>
+      </div>
+
+      <!-- Evening Editor Box -->
+      <div class="form-grp form-grp-concierge curator-box">
+        <div class="curator-header">
+          <div class="curator-title-wrap">
+            <div class="curator-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z"></path>
+                <path d="M16 8 2 22"></path><path d="M17.5 15H9"></path>
+              </svg>
+            </div>
+            <div>
+              <span id="txt-ai-title" class="curator-title">Abend-Redaktion</span>
+              <span id="txt-ai-sub" class="curator-sub">Unentschlossen? Drei kuratierte Konzepte passend zu deiner Stadt</span>
+            </div>
+          </div>
+          <button type="button" id="btn-ask-ai" onclick="triggerAiConcierge()" class="btn-curator">
+            <span id="btn-ask-ai-text">Vorschläge laden</span>
+          </button>
+        </div>
+        <div id="ai-suggestions-list" class="curator-suggestions-list"></div>
+      </div>
+
+      <div class="form-grp form-grp-venue">
+        <label id="lbl-venue" class="field-label" for="input-venue">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span id="txt-lbl-venue">Ort / Route</span>
+        </label>
+        <input type="text" id="input-venue" required="" placeholder="Aus der Liste wählen oder eigenen Wunsch eintragen..." class="input-lounge">
+      </div>
+
+      <div class="form-grp form-grp-note">
+        <label id="lbl-note" class="field-label" for="input-note">
+          <span id="txt-lbl-note">Persönliche Notiz (Optional)</span>
+        </label>
+        <textarea id="input-note" rows="2" placeholder="Lieblingsküche, Getränkewunsch oder eine kleine Notiz..." class="input-lounge" style="resize: none; min-height: auto;"></textarea>
+      </div>
+
+      <button id="btn-submit" type="submit" class="form-grp form-grp-submit btn-gold" style="width: 100%;">
+        <span id="btn-submit-text">Einladung bestätigen</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+      </button>
+    </form>
+  </section>
+
+  <!-- 4. FINAL INVITATION PASS STAGE -->
+  <section id="ticket-card" class="lounge-card custom-scroll stage-ticket">
+    <div class="ticket-shield-crest">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path>
+        <path d="m9 12 2 2 4-4"></path>
+      </svg>
+    </div>
+
+    <span id="txt-ticket-kicker" class="editorial-kicker">BESTÄTIGUNG · EDITION 2026</span>
+    <h2 id="ticket-title" class="stage-heading">Perfekt, es steht fest.</h2>
+    <p id="ticket-sub" class="stage-subtitle-sans" style="margin-bottom: 6px;">Deine Auswahl ist gespeichert. Ich freue mich auf unseren Abend.</p>
+
+    <div class="vip-pass">
+      <div class="vip-pass-header">
+        <div>
+          <span id="txt-pass-card-title" class="pass-card-title">Persönliche Einladungskarte</span>
+          <span id="txt-pass-edition" class="pass-edition-line">SOIRÉE PRIVÉE · FOLIO 2026</span>
+        </div>
+        <span id="txt-pass-status-badge" class="pass-status-pill">BESTÄTIGT</span>
+      </div>
+
+      <div class="vip-pass-body">
+        <div class="pass-detail-row">
+          <span id="txt-sum-lbl-datetime" class="pass-detail-label">Datum &amp; Zeit</span>
+          <span id="sum-datetime" class="pass-detail-val pass-detail-mono">-</span>
+        </div>
+        <div class="pass-detail-row">
+          <span id="txt-sum-lbl-activity" class="pass-detail-label">Konzept</span>
+          <span id="sum-activity" class="pass-detail-val pass-detail-accent">-</span>
+        </div>
+        <div class="pass-detail-row">
+          <span id="txt-sum-lbl-venue" class="pass-detail-label">Ort</span>
+          <span id="sum-venue" class="pass-detail-val">-</span>
+        </div>
+        <div id="sum-note-row" class="pass-detail-row pass-note-row">
+          <span id="txt-sum-lbl-note" class="pass-detail-label">Notiz</span>
+          <span id="sum-note" class="pass-detail-val pass-note-val">-</span>
+        </div>
+        <div class="pass-folio-footer">
+          <span>ÉDITION PRIVÉE</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle><path d="M12 7v10M7 12h10"></path>
+          </svg>
+          <span>NO. 2026</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ticket-actions-container">
+      <button onclick="shareOnWhatsApp()" class="btn-gold" style="width: 100%;">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.187-2.59-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.861.174.086.275.072.376-.044.101-.116.433-.506.549-.68.116-.173.231-.144.39-.086s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824z"></path></svg>
+        <span id="btn-wa-text">Per WhatsApp teilen</span>
+      </button>
+
+      <div class="ticket-sub-grid">
+        <button onclick="openVenueInMaps()" class="btn-ghost" style="width: 100%; padding: 12px 10px; font-size: 12.5px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: var(--gold);" aria-hidden="true">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span>Google Maps</span>
+        </button>
+
+        <button onclick="downloadCalendarICS()" class="btn-ghost" style="width: 100%; padding: 12px 10px; font-size: 12.5px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: var(--gold);" aria-hidden="true">
+            <path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path>
+          </svg>
+          <span id="btn-ics-text">Zum Kalender hinzufügen (.ics)</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <script src="./index_files/confetti.browser.min.js.indir"></script>
+  <script src="./index_files/icons.js.indir"></script>
+  <script src="./index_files/i18n.js.indir"></script>
+  <script src="./index_files/audio.js.indir"></script>
+  <script src="./index_files/app.js.indir"></script>
+
+
+</body></html>
